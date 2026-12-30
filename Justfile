@@ -220,7 +220,7 @@ test-coverage:
     echo "[TEST] Coverage report generated"
 
 # Run tests using the comprehensive test harness
- test-harness:
+test-harness:
     #!/usr/bin/env bash
     set -euo pipefail
     
@@ -237,7 +237,7 @@ test-coverage:
     echo "[TEST] Test harness complete"
 
 # Build all test files
- build-tests:
+build-tests:
     #!/usr/bin/env bash
     set -euo pipefail
     
@@ -260,7 +260,7 @@ test-coverage:
     echo "[BUILD] All test files built"
 
 # Run specific test suites
- test-unit:
+test-unit:
     #!/usr/bin/env bash
     set -euo pipefail
     echo "[TEST] Running unit tests..."
@@ -543,19 +543,19 @@ decrypt-sessions:
 # =============================================================================
 
 # Report with dry run (preview)
-report-dry *channel *count:
+report-dry channel count:
     just run-cli --dry-run --channel {{channel}} --report-count {{count}}
 
 # Report with specific account
-report-account *account *channel:
+report-account account channel:
     just run-cli --account {{account}} --channel {{channel}}
 
 # Report with all accounts
-report-all *channel:
+report-all channel:
     just run-cli --all-accounts --channel {{channel}}
 
 # Report with custom settings
-report *channel *count *delay *reason:
+report channel count delay reason:
     just run-cli --channel {{channel}} --report-count {{count}} --delay {{delay}} --reason {{reason}} --all-accounts
 
 # =============================================================================
