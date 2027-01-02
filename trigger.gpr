@@ -1,124 +1,46 @@
 --  Trigger - Multi-Platform Social Media Reporting Tool
 --  Ada/SPARK Project File
---  
---  This project implements a multi-platform social media reporting utility
---  with support for Telegram, Discord, and Twitter/X.
---  Features: multi-account management, persistent sessions, rate limit handling,
---  platform abstraction via Idris2 ABI and Zig FFI (unified-api-adapter).
---  
+--
 --  Original concept by 2nixx (T.me/NetworkCriminals)
 --  Rewritten in Ada/SPARK for safety and verification
+--
+--  Build profile is a scenario variable:
+--    gprbuild -P trigger.gpr                  -- release (default)
+--    gprbuild -P trigger.gpr -XBUILD_PROFILE=debug
 
 project Trigger is
 
-   --  Project configuration
-   for Source_Dirs use ("src");
+   type Build_Profile_Type is ("debug", "release");
+   Build_Profile : Build_Profile_Type :=
+     external ("BUILD_PROFILE", "release");
+
+   for Source_Dirs use ("src/**");
    for Object_Dir use "obj";
    for Executable_Dir use "bin";
-   for Executable ("trigger") use "trigger.adb";
    for Main use ("trigger.adb");
+   for Executable ("trigger.adb") use "trigger";
 
-   --  Compiler options for SPARK verification
    package Compiler is
-      for Default_Switches ("Ada") use (
+      Common_Switches := (
          "-gnatwa",      --  Activate all optional warnings
          "-gnatwe",      --  Warnings as errors
          "-gnata",       --  Assertions enabled
          "-gnatV",       --  Verbose error messages
          "-gnatN",       --  Enable inlining
-         "-gnato",       --  Enable overflow checks
-         "-g",           --  Debug information
-         "-O2"           --  Optimization level 2
+         "-gnato"        --  Enable overflow checks
       );
+      case Build_Profile is
+         when "debug" =>
+            for Default_Switches ("Ada") use
+              Common_Switches & ("-g", "-O0");
+         when "release" =>
+            for Default_Switches ("Ada") use
+              Common_Switches & ("-g", "-O2");
+      end case;
    end Compiler;
 
-   --  SPARK specific configuration
-   package Spark is
-      for Proof_Level use "2";  --  Full proof
-      for Assert_Level use "2";  --  Runtime checks
-   end Spark;
-
-   --  Source files
-   for Source_Files use (
-      --  Main application
-      "trigger/trigger.adb",
-      "trigger/trigger.ads",
-      
-      --  CLI packages
-      "trigger/cli/argument_parser.adb",
-      "trigger/cli/argument_parser.ads",
-      "trigger/cli/help_generator.adb",
-      "trigger/cli/help_generator.ads",
-      "trigger/cli/man_page.adb",
-      "trigger/cli/man_page.ads",
-      "trigger/cli/version_info.adb",
-      "trigger/cli/version_info.ads",
-      
-      --  Core packages
-      "trigger/core/application.adb",
-      "trigger/core/application.ads",
-      "trigger/core/cryptography.adb",
-      "trigger/core/cryptography.ads",
-      
-      --  Platform packages
-      "trigger/core/platform/platform_types.ads",
-      "trigger/core/platform/platform_interface.ads",
-      "trigger/core/platform/platform_factory.ads",
-      "trigger/core/platform/platform_factory.adb",
-      
-      --  Platform implementations
-      "trigger/platforms/telegram/telegram-platform.ads",
-      "trigger/platforms/telegram/telegram-platform.adb",
-      "trigger/platforms/discord/discord-platform.ads",
-      "trigger/platforms/discord/discord-platform.adb",
-      "trigger/platforms/twitter/twitter-platform.ads",
-      "trigger/platforms/twitter/twitter-platform.adb",
-      
-      --  Diagnostics packages
-      "trigger/diagnostics/system_check.adb",
-      "trigger/diagnostics/system_check.ads",
-      "trigger/diagnostics/self_healing.adb",
-      "trigger/diagnostics/self_healing.ads",
-      
-      --  TUI packages
-      "trigger/tui/main_menu.adb",
-      "trigger/tui/main_menu.ads",
-      
-      --  FFI bindings
-      "trigger/ffi/trigger-ffi.ads",
-      "trigger/ffi/trigger-ffi-discord.ads",
-      "trigger/ffi/trigger-ffi-telegram.ads",
-      "trigger/ffi/trigger-ffi-twitter.ads",
-      "trigger/ffi/trigger-ffi-crypto.ads"
-   );
-
-   --  Library dependencies
-   --  For Telethon-like functionality via Zig FFI
-   for Externally_Built use ("zig");
-
-   --  Build profiles
-   type Build_Profile is ("debug", "release");
-   for Build_Profiles use ("debug", "release");
-
-   package Build is
-      for Default_Build_Profile use "release";
-   end Build;
-
-   --  Profile-specific options
-   package Profile_Debug is
-      for Default_Switches ("Ada") use (
-         Compiler.Default_Switches ("Ada") & 
-         "-g",
-         "-O0"
-      );
-   end Profile_Debug;
-
-   package Profile_Release is
-      for Default_Switches ("Ada") use (
-         Compiler.Default_Switches ("Ada") & 
-         "-O3",
-         "-gnatn"  --  Disable assertions in release
-      );
-   end Profile_Release;
+   package Binder is
+      for Default_Switches ("Ada") use ("-E");
+   end Binder;
 
 end Trigger;
