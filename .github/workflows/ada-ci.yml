@@ -1,4 +1,3 @@
-# This workflow is managed by gh actions-lock.
 # SPDX-License-Identifier: MPL-2.0
 # This workflow is managed by gh actions-lock.
 
@@ -23,6 +22,9 @@ on:
   schedule:
     - cron: '0 0 * * 0'  # Weekly build
 
+permissions:
+  contents: read
+
 env:
   APP_NAME: trigger
   ADA_VERSION: "community-2024"
@@ -31,24 +33,19 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/alire-project/gnat-native:latest
-    
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           submodules: recursive
 
       - name: Install build dependencies
+        # The ghcr.io/alire-project/gnat-native image is no longer pullable
+        # (denied); use the estate GNAT pattern, apt gnat + gprbuild.
         run: |
-          apt-get update && apt-get install -y --no-install-recommends \
-            git \
-            wget \
-            curl \
-            ca-certificates \
-            && rm -rf /var/lib/apt/lists/*
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnat gprbuild
 
       - name: Build with GNAT
         run: |
@@ -69,7 +66,7 @@ jobs:
           fi
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3.2.1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: trigger-binaries
           path: |
@@ -80,16 +77,19 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/alire-project/gnat-native:latest
     needs: build
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install GNAT toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnat gprbuild
 
       - name: Download artifact
-        uses: actions/download-artifact@v3.0.2
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
         with:
           name: trigger-binaries
           path: .
@@ -109,30 +109,27 @@ jobs:
   zig-ffi:
     name: Zig FFI
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/alire-project/gnat-native:latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install Zig
         run: |
-          wget -O /tmp/zig.tar.xz https://ziglang.org/builds/zig-linux-x86_64-0.11.0.tar.xz
-          tar -xf /tmp/zig.tar.xz -C /usr/local
-          ln -s /usr/local/zig-linux-x86_64-0.11.0/zig /usr/local/bin/zig
+          wget -O /tmp/zig.tar.xz https://ziglang.org/download/0.11.0/zig-linux-x86_64-0.11.0.tar.xz
+          sudo tar -xf /tmp/zig.tar.xz -C /usr/local
+          sudo ln -sf /usr/local/zig-linux-x86_64-0.11.0/zig /usr/local/bin/zig
           rm /tmp/zig.tar.xz
           zig version
 
       - name: Build Zig FFI
         run: |
           cd ffi/zig
-          zig build-lib -dynamic telegram.zig
+          zig build-lib -dynamic telegram/telegram.zig
           cd ../..
           ls -la ffi/zig/
 
       - name: Upload Zig artifact
-        uses: actions/upload-artifact@v3.2.1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: zig-ffi
           path: ffi/zig/
@@ -141,12 +138,9 @@ jobs:
   diagnostics:
     name: Diagnostics
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/alire-project/gnat-native:latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Run self-diagnostics
         run: |
@@ -188,12 +182,9 @@ jobs:
   security:
     name: Security Checks
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/alire-project/gnat-native:latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Check for secrets
         run: |

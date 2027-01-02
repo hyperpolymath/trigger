@@ -3,20 +3,8 @@
 
 # Basic settings
 repository:
-  # The name of the repository. Changing this will rename the repository
-  name: trigger
-
-  # A short description of the repository that will show up on GitHub
-  description: Telegram channel reporting utility with multi-account management, persistent sessions, and automated workflows
-
-  # A URL with more information about the repository
-  homepage: https://github.com/hyperpolymath/trigger
-
   # A comma-separated list of topics to set on the repository
   topics: telegram, reporting, automation, ada, spark, zig, idris2, security, multi-account
-
-  # Either `true` to make the repository private, or `false` to make it public.
-  private: false
 
   # Either `true` to enable issues for this repository, `false` to disable them.
   has_issues: true
@@ -172,14 +160,14 @@ milestones:
 # Auto-labeling
 # https://github.com/marketplace/actions/labeler
 labels_from_package:
-  - "Ada/**" -> "Ada/SPARK"
-  - "Zig/**" -> "Zig"
-  - "Idris/**" -> "Idris2"
-  - "src/**" -> "Ada/SPARK"
-  - "ffi/zig/**" -> "Zig"
-  - "ffi/idris2/**" -> "Idris2"
-  - "**.adoc" -> "documentation"
-  - ".github/workflows/**" -> "CI/CD"
+  - '"Ada/**" -> "Ada/SPARK"'
+  - '"Zig/**" -> "Zig"'
+  - '"Idris/**" -> "Idris2"'
+  - '"src/**" -> "Ada/SPARK"'
+  - '"ffi/zig/**" -> "Zig"'
+  - '"ffi/idris2/**" -> "Idris2"'
+  - '"**.adoc" -> "documentation"'
+  - '".github/workflows/**" -> "CI/CD"'
 
 # Code scanning
 code_scanning:
