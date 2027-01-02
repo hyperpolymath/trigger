@@ -24,8 +24,7 @@ project Trigger is
          "-gnatwa",      --  Activate all optional warnings
          "-gnatwe",      --  Warnings as errors
          "-gnata",       --  Assertions enabled
-         "-gnatV",       --  Verbose error messages
-         "-gnatN",       --  Enable inlining
+         "-gnatn",       --  Enable inlining
          "-gnato"        --  Enable overflow checks
       );
       case Build_Profile is

@@ -22,6 +22,9 @@ on:
   schedule:
     - cron: '0 0 * * 0'  # Weekly build
 
+permissions:
+  contents: read
+
 env:
   APP_NAME: trigger
   ADA_VERSION: "community-2024"

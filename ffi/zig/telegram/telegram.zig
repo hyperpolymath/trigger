@@ -96,13 +96,13 @@ pub export fn create_telegram_client(
     
     //  SAFETY: Allocating on heap, pointer will be freed by destroy_telegram_client
     var client = try TelegramClient.init(allocator, api_id, api_hash, session_name);
-    return @ptrCast([*]anyopaque, &client);
+    return @ptrCast(&client);
 }
 
 pub export fn destroy_telegram_client(client_ptr: [*c]*anyopaque) callconv(.C) void {
     //  SAFETY: Pointer must have been returned by create_telegram_client
     //  and not already freed. We cast back to the original type.
-    const client = @ptrCast(*TelegramClient, @alignCast(@alignOf(TelegramClient), client_ptr));
+    const client = @ptrCast(@alignCast(client_ptr));
     client.deinit();
     std.heap.page_allocator.free(client);
 }
@@ -112,26 +112,26 @@ pub export fn telegram_client_start(
     phone_ptr: [*c]const u8
 ) callconv(.C) bool {
     //  SAFETY: client_ptr must be valid and point to a TelegramClient
-    const client = @ptrCast(*TelegramClient, @alignCast(@alignOf(TelegramClient), client_ptr));
+    const client = @ptrCast(@alignCast(client_ptr));
     const phone = std.c.toZigString(phone_ptr);
     return client.start(phone) catch false;
 }
 
 pub export fn telegram_client_connect(client_ptr: [*c]*anyopaque) callconv(.C) bool {
     //  SAFETY: client_ptr must be valid and point to a TelegramClient
-    const client = @ptrCast(*TelegramClient, @alignCast(@alignOf(TelegramClient), client_ptr));
+    const client = @ptrCast(@alignCast(client_ptr));
     return client.connect() catch false;
 }
 
 pub export fn telegram_client_disconnect(client_ptr: [*c]*anyopaque) callconv(.C) void {
     //  SAFETY: client_ptr must be valid and point to a TelegramClient
-    const client = @ptrCast(*TelegramClient, @alignCast(@alignOf(TelegramClient), client_ptr));
+    const client = @ptrCast(@alignCast(client_ptr));
     client.disconnect();
 }
 
 pub export fn telegram_client_is_authorized(client_ptr: [*c]*anyopaque) callconv(.C) bool {
     //  SAFETY: client_ptr must be valid and point to a TelegramClient
-    const client = @ptrCast(*TelegramClient, @alignCast(@alignOf(TelegramClient), client_ptr));
+    const client = @ptrCast(@alignCast(client_ptr));
     return client.isAuthorized();
 }
 
