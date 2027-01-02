@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Changelog
+:toc: preamble
+
+All notable changes to Trigger are recorded here. Dates use DD/MM/YYYY.
+
+== Unreleased
+
+* Fixed the Justfile parse failure: three recipes were indented by one
+  space and four reporting recipes declared multiple variadic parameters,
+  which `just` rejects (pull request 20).
+* Rewrote `trigger.gpr` as a valid GPR project: scenario-variable
+  `BUILD_PROFILE` replaces the non-standard Spark/Build/Profile_*
+  packages and attributes (pull request 20).
+* Repaired Ada/SPARK CI: the `ghcr.io/alire-project/gnat-native` container
+  image is no longer pullable, so jobs install GNAT and gprbuild from apt;
+  deprecated artifact actions v3 replaced with v4 (pull request 20).
+* Added this changelog, `SECURITY.adoc`, and the machine-readable state
+  record the OpenSSF compliance gate requires (pull request 20).
+
+== Earlier history
+
+Changes before this changelog was started are recorded in the git history
+of https://github.com/hyperpolymath/trigger and in its merged pull
+requests.

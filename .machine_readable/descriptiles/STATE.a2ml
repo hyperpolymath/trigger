@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+#
+# STATE.a2ml - Trigger project state
+@profile(id=a2ml/state)
+
+[metadata]
+project = "trigger"
+last-updated = "2027-01-02T00:00:00Z"
+status = "active"
+session = "pull request 20 merge-blocker repair"
+
+[project-context]
+name = "Trigger"
+purpose = "Telegram channel reporting utility with multi-account management, persistent sessions, and automated workflows; Ada/SPARK core with Zig FFI bindings."
+
+[position]
+phase = "implementation"
+maturity = "experimental"
+
+[route-to-mvp]
+milestones = [
+  "Ada build verified in CI with apt GNAT/gprbuild",
+  "Zig FFI builds against a real unified-api-adapter",
+]

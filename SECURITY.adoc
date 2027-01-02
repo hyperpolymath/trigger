@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Security Policy
+:toc: preamble
+
+== Supported versions
+
+Trigger has no stable release yet. Security fixes land on the `main`
+branch of https://github.com/hyperpolymath/trigger and are not backported
+to older snapshots.
+
+== Reporting a vulnerability
+
+Report vulnerabilities privately to the maintainer,
+Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>, rather than opening a
+public issue. Include the affected file or component, the version or
+commit you tested, and steps to reproduce.
+
+You can expect an acknowledgement from the maintainer, an assessment of
+whether the report is accepted, and a fix or a stated reason if it is
+declined. Please allow the maintainer a reasonable period to ship a fix
+before public disclosure.
+
+== Scope notes
+
+Trigger handles account credentials and session material for the
+platforms it reports to. Reports about credential storage, session
+handling, or the Zig FFI boundary are especially welcome. Never include
+real account credentials, session files, or API hashes in a report;
+redact them and describe the shape of the problem instead.
